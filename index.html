@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cleitim</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -66,6 +64,7 @@
       border-radius: 24px;
       padding: 24px;
       box-shadow: 0 0 25px rgba(0, 100, 255, 0.15);
+      margin-bottom: 20px;
     }
 
     .titulo-linha {
@@ -98,18 +97,6 @@
       border: 1px solid rgba(255,255,255,0.2);
     }
 
-    .offline {
-      background: rgba(120,120,120,0.18);
-      color: #d1d5db;
-      border-color: rgba(180,180,180,0.3);
-    }
-
-    .online {
-      background: rgba(0,180,80,0.18);
-      color: #86efac;
-      border-color: rgba(0,220,120,0.3);
-    }
-
     .live {
       background: rgba(255,0,0,0.08);
       color: #ff3b3b;
@@ -139,6 +126,7 @@
       padding: 20px;
       transition: 0.25s;
       box-shadow: 0 0 20px rgba(0, 120, 255, 0.18);
+      cursor: pointer;
     }
 
     .botao:hover {
@@ -157,6 +145,24 @@
       font-size: 15px;
     }
 
+    .botao-verde {
+      background: linear-gradient(180deg, rgba(0,160,70,0.6), rgba(0,60,25,0.95));
+      border: 1px solid rgba(0,220,120,0.5);
+      box-shadow: 0 0 20px rgba(0,200,100,0.25);
+    }
+
+    /* área escondida do discord */
+    .discord-opcoes {
+      display: none;
+      margin-top: 15px;
+      animation: aparecer 0.3s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .rodape {
       margin-top: 24px;
       color: rgba(255,255,255,0.6);
@@ -164,22 +170,15 @@
     }
 
     @media (max-width: 600px) {
-      h1 {
-        font-size: 38px;
-      }
-
-      .titulo-linha h2 {
-        font-size: 24px;
-      }
-
-      .botao-titulo {
-        font-size: 22px;
-      }
+      h1 { font-size: 38px; }
+      .titulo-linha h2 { font-size: 24px; }
+      .botao-titulo { font-size: 22px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
+
     <div class="topo">
       <div class="mini">streamer • lives no tiktok</div>
       <h1>CLEITIM</h1>
@@ -193,10 +192,11 @@
           <div class="texto-menor">Todos os meus links principais em um lugar só.</div>
         </div>
 
-<div class="status offline">OFFLINE</div>
+        <div class="status live">AO VIVO</div>
       </div>
 
       <div class="links">
+
         <a class="botao" href="https://www.tiktok.com/@cleitimrt" target="_blank">
           <div class="botao-titulo">Entrar no TikTok</div>
           <div class="botao-texto">Veja meu perfil e meus conteúdos</div>
@@ -207,14 +207,49 @@
           <div class="botao-texto">Apoie a live de forma rápida</div>
         </a>
 
-        <a class="botao" href="https://discord.gg/zH7a4jcz" target="_blank">
+        <!-- BOTÃO PRINCIPAL DISCORD -->
+        <div class="botao" onclick="toggleDiscord()">
           <div class="botao-titulo">Entrar no Discord</div>
-          <div class="botao-texto">Servidor de mods gráficos para FiveM</div>
-        </a>
+          <div class="botao-texto">Servidores do Discord</div>
+        </div>
+
+        <!-- LINKS QUE ABREM DENTRO DO BOTÃO -->
+        <div class="discord-opcoes" id="discordLinks">
+
+          <a class="botao" href="https://discord.gg/wtxDvrRv" target="_blank">
+            <div class="botao-titulo">Comunidade Cleitim</div>
+            <div class="botao-texto">Servidor oficial da comunidade</div>
+          </a>
+
+          <a class="botao botao-verde" href="https://discord.gg/dz7rp" target="_blank">
+            <div class="botao-titulo">Servidor DZ7</div>
+            <div class="botao-texto">Servidor da city DZ7</div>
+          </a>
+
+          <a class="botao" href="https://discord.gg/ksJkRGWH" target="_blank">
+            <div class="botao-titulo">Mods Gráficos FiveM</div>
+            <div class="botao-texto">Servidor de mods gráficos</div>
+          </a>
+
+        </div>
+
       </div>
     </div>
 
     <div class="rodape">© 2026 Cleitim • Lives no TikTok</div>
+
   </div>
+
+<script>
+function toggleDiscord(){
+  const area = document.getElementById('discordLinks');
+  if(area.style.display === 'block'){
+    area.style.display = 'none';
+  } else {
+    area.style.display = 'block';
+  }
+}
+</script>
+
 </body>
 </html>
